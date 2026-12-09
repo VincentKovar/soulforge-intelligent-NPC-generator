@@ -20,7 +20,7 @@
 
 ---
 
-## Why SoulForge Exists: Directing Casts Without Replacing Writers
+## Why SoulForge Exists: Directing Casts of Characters, Without Replacing Writers
 
 Modern game production faces two competing pressures: **creative producers** need large, reactive casts delivered on schedule across branching engines, while **narrative designers** rightly resist generic "auto-writer" tools that flatten subtext into hollow fantasy or sci-fi clichés.
 
