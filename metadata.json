@@ -1,0 +1,6 @@
+{
+  "name": "SoulForge",
+  "description": "Enneagram Behavioral NPC Engine for narrative designers, game writers, and tabletop GMs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
