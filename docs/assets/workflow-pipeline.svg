@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-label="SoulForge 4-Stage Director Pipeline and Continuous Cast Revision Loop">
+  <defs>
+    <linearGradient id="parchmentBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F3E8" />
+      <stop offset="100%" stop-color="#EFE8D5" />
+    </linearGradient>
+    <linearGradient id="topazFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E07A5F" />
+      <stop offset="50%" stop-color="#F2CC8F" />
+      <stop offset="100%" stop-color="#D4A373" />
+    </linearGradient>
+    <linearGradient id="orchidFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B565A7" />
+      <stop offset="50%" stop-color="#E5989B" />
+      <stop offset="100%" stop-color="#F4A261" />
+    </linearGradient>
+    <linearGradient id="tealFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A9D8F" />
+      <stop offset="50%" stop-color="#4EA8DE" />
+      <stop offset="100%" stop-color="#90E0EF" />
+    </linearGradient>
+    <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8891E" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#B8891E" />
+    </linearGradient>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#443114" flood-opacity="0.10" />
+    </filter>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B8891E" />
+    </marker>
+    <marker id="arrowReturn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2A9D8F" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="430" rx="18" fill="url(#parchmentBg)" stroke="#D4AF37" stroke-width="1.5" />
+  <rect x="8" y="8" width="1104" height="414" rx="14" fill="none" stroke="#E2D6BA" stroke-width="1" />
+
+  <!-- Header Banner -->
+  <text x="560" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#1E1B18">
+    SoulForge Narrative Direction Pipeline
+  </text>
+  <text x="560" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5C5346">
+    Writer-first authorship: direct psychology, audition stress states, revise casts continuously, export to any engine
+  </text>
+
+  <!-- Stage Connector Paths -->
+  <path id="p12" d="M 262 182 L 304 182" stroke="url(#goldFoil)" stroke-width="2.5" marker-end="url(#arrowGold)" />
+  <path id="p23" d="M 526 182 L 568 182" stroke="url(#goldFoil)" stroke-width="2.5" marker-end="url(#arrowGold)" />
+  <path id="p34" d="M 790 182 L 832 182" stroke="url(#goldFoil)" stroke-width="2.5" marker-end="url(#arrowGold)" />
+
+  <!-- Animated Signal Pulses along forward stages -->
+  <circle r="4.5" fill="#E07A5F">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 262 182 L 304 182" />
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.2s" repeatCount="indefinite" />
+  </circle>
+  <circle r="4.5" fill="#2A9D8F">
+    <animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite" path="M 526 182 L 568 182" />
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="0.7s" repeatCount="indefinite" />
+  </circle>
+  <circle r="4.5" fill="#B565A7">
+    <animateMotion dur="2.2s" begin="1.4s" repeatCount="indefinite" path="M 790 182 L 832 182" />
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="1.4s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- STAGE 01: Seed Identity (Topaz Accent) -->
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="96" width="222" height="174" rx="14" fill="url(#topazFoil)" />
+    <rect x="42" y="98" width="218" height="170" rx="12.5" fill="#FFFDF9" />
+    <rect x="47" y="103" width="208" height="160" rx="9" fill="none" stroke="#E8DEC8" stroke-width="1" />
+    <rect x="58" y="114" width="76" height="22" rx="11" fill="#FDF2EE" stroke="#E07A5F" stroke-width="1" />
+    <text x="96" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" fill="#B84A2E">STAGE 01</text>
+    <text x="58" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#1E1B18">Seed Identity</text>
+    <text x="58" y="180" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• Role, Genre &amp; Goal</text>
+    <text x="58" y="199" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• Public Social Mask</text>
+    <text x="58" y="218" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• Hidden Vulnerability</text>
+    <line x1="58" y1="234" x2="244" y2="234" stroke="#E8DEC8" stroke-width="1" />
+    <text x="58" y="250" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#8A681B">HUMAN AUTHORSHIP ANCHOR</text>
+  </g>
+
+  <!-- STAGE 02: Calibration (Celestial Teal Accent) -->
+  <g filter="url(#cardShadow)">
+    <rect x="304" y="96" width="222" height="174" rx="14" fill="url(#tealFoil)" />
+    <rect x="306" y="98" width="218" height="170" rx="12.5" fill="#FFFDF9" />
+    <rect x="311" y="103" width="208" height="160" rx="9" fill="none" stroke="#E8DEC8" stroke-width="1" />
+    <rect x="322" y="114" width="76" height="22" rx="11" fill="#EEF8F7" stroke="#2A9D8F" stroke-width="1" />
+    <text x="360" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" fill="#1D6F65">STAGE 02</text>
+    <text x="322" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#1E1B18">Calibration</text>
+    <text x="322" y="180" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• 6 Behavioral Sliders</text>
+    <text x="322" y="199" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• 9-Point Soul Ink Matrix</text>
+    <text x="322" y="218" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• Wing &amp; Instinct Gems</text>
+    <line x1="322" y1="234" x2="508" y2="234" stroke="#E8DEC8" stroke-width="1" />
+    <text x="322" y="250" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#1D6F65">DETERMINISTIC MATH ENGINE</text>
+  </g>
+
+  <!-- STAGE 03: Stress Matrix (Orchid Accent) -->
+  <g filter="url(#cardShadow)">
+    <rect x="568" y="96" width="222" height="174" rx="14" fill="url(#orchidFoil)" />
+    <rect x="570" y="98" width="218" height="170" rx="12.5" fill="#FFFDF9" />
+    <rect x="575" y="103" width="208" height="160" rx="9" fill="none" stroke="#E8DEC8" stroke-width="1" />
+    <rect x="586" y="114" width="76" height="22" rx="11" fill="#FAF0F8" stroke="#B565A7" stroke-width="1" />
+    <text x="624" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" fill="#8A3B7D">STAGE 03</text>
+    <text x="586" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#1E1B18">Stress Matrix</text>
+    <text x="586" y="180" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• Calm vs. Pressured Arc</text>
+    <text x="586" y="199" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• Breaking Point Arrow</text>
+    <text x="586" y="218" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• High-Trust Growth State</text>
+    <line x1="586" y1="234" x2="772" y2="234" stroke="#E8DEC8" stroke-width="1" />
+    <text x="586" y="250" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#8A3B7D">STATE MACHINE SIMULATION</text>
+  </g>
+
+  <!-- STAGE 04: Sandbox & Export (Gold / Teal) -->
+  <g filter="url(#cardShadow)">
+    <rect x="832" y="96" width="248" height="174" rx="14" fill="url(#goldFoil)" />
+    <rect x="834" y="98" width="244" height="170" rx="12.5" fill="#FFFDF9" />
+    <rect x="839" y="103" width="234" height="160" rx="9" fill="none" stroke="#E8DEC8" stroke-width="1" />
+    <rect x="850" y="114" width="84" height="22" rx="11" fill="#FAF5E7" stroke="#D4AF37" stroke-width="1" />
+    <text x="892" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" fill="#8A681B">STAGE 04</text>
+    <text x="850" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#1E1B18">Sandbox &amp; Export</text>
+    <text x="850" y="180" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• Syntax-Locked Audition</text>
+    <text x="850" y="199" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• 5 Categorized Bark Slots</text>
+    <text x="850" y="218" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#5C5346">• JSON · Ink · Yarn · LLM · VTT</text>
+    <line x1="850" y1="234" x2="1062" y2="234" stroke="#E8DEC8" stroke-width="1" />
+    <text x="850" y="250" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#1E1B18">PRODUCTION ENGINE READY</text>
+  </g>
+
+  <!-- Continuous Cast Revision Loop -->
+  <path id="revisionLoop" d="M 956 272 C 956 355, 151 355, 151 275" fill="none" stroke="#2A9D8F" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrowReturn)">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.8s" repeatCount="indefinite" />
+  </path>
+
+  <!-- Animated Light Pulse along Revision Loop -->
+  <circle r="5" fill="#2A9D8F">
+    <animateMotion dur="4.2s" repeatCount="indefinite" path="M 956 272 C 956 355, 151 355, 151 275" />
+    <animate attributeName="opacity" values="0;1;1;0" dur="4.2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Loop Pill Label -->
+  <g filter="url(#cardShadow)">
+    <rect x="330" y="324" width="460" height="44" rx="22" fill="#FFFDF9" stroke="#2A9D8F" stroke-width="1.5" />
+    <text x="560" y="344" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#1E1B18">
+      Continuous Cast Revision Loop
+    </text>
+    <text x="560" y="360" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#5C5346">
+      Audition a scene → Spot a voice drift or weak motive → Tune sliders or fault line → Re-export cleanly
+    </text>
+  </g>
+
+  <!-- Footer Engine Badges -->
+  <text x="560" y="402" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#7A6F5D">
+    TARGETS: UNITY SCRIPTABLEOBJECT · UNREAL DATATABLE · GODOT RESOURCE · INKLE INK · YARN SPINNER · FOUNDRY VTT
+  </text>
+</svg>

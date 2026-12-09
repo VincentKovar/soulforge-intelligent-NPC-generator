@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AlertCircle, Loader2, Sparkles } from 'lucide-react';
 import { EXTERNAL_TRIGGERS } from '../data/presets';
-import { getCenterInkTheme } from '../engine/enneagram';
+import { getCenterAccentTheme, getCenterInkTheme } from '../engine/enneagram';
 import { BehavioralMatrix, ExternalTrigger, NpcProfile } from '../types/npc';
 import { GrimoireCard } from './GrimoireCard';
 
@@ -27,6 +27,7 @@ export const StressMatrixModule: React.FC<StressMatrixModuleProps> = ({
 
   const { stressLevel, externalTrigger, isHighTrustScene, enneagram, behavioralMatrix } = profile;
   const inkTheme = getCenterInkTheme(enneagram.coreType);
+  const accentTheme = getCenterAccentTheme(enneagram.coreType);
 
   const activeTier: 'growth' | 'baseline' | 'defensive' | 'breaking' = isHighTrustScene
     ? 'growth'
@@ -174,7 +175,7 @@ export const StressMatrixModule: React.FC<StressMatrixModuleProps> = ({
       )}
 
       {/* Interactive Controls Bar */}
-      <GrimoireCard className="p-6" ornaments={false}>
+      <GrimoireCard className="p-6" ornaments={false} watermark accentTheme={accentTheme}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center justify-between gap-4">
@@ -256,42 +257,79 @@ export const StressMatrixModule: React.FC<StressMatrixModuleProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {stateCards.map((card) => {
           const isActive = activeTier === card.id;
-          return (
-            <div
-              key={card.id}
-              className={`rounded-xl border p-6 transition-all duration-150 ${
-                isActive
-                  ? 'grimoire-card'
-                  : 'bg-[#FFFDF9]/75 border-[#DFD3B8]'
-              }`}
-              style={isActive ? { backgroundColor: card.activeTint } : undefined}
-            >
-              <div className="flex items-center justify-between gap-3 mb-2">
-                <span className="text-xs font-mono text-[#5C5346]">{card.range}</span>
+          const cardContent = (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <span
+                  className="px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-semibold"
+                  style={{
+                    backgroundColor: isActive ? accentTheme.badgeBg : '#FAF6EC',
+                    color: isActive ? accentTheme.badgeText : '#5C5346',
+                    borderColor: isActive ? accentTheme.badgeBorder : '#DFD3B8',
+                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                  }}
+                >
+                  {card.range}
+                </span>
                 {isActive && (
                   <span
-                    className="text-xs font-mono font-semibold"
-                    style={{ color: card.accentHex }}
+                    className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border"
+                    style={{
+                      backgroundColor: '#FFFDF9',
+                      color: card.accentHex,
+                      borderColor: card.accentHex,
+                      boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9)',
+                    }}
                   >
-                    Active State
+                    ✦ Active State
                   </span>
                 )}
               </div>
 
-              <h3 className="font-display text-xl font-semibold text-[#1E1B18]">{card.title}</h3>
-              <p className="mt-1 text-xs font-mono font-medium" style={{ color: card.accentHex }}>
-                {card.vectorLabel}
-              </p>
+              <div>
+                <h3 className="font-display text-xl font-semibold text-[#1E1B18]">{card.title}</h3>
+                <p className="mt-1 text-xs font-mono font-medium" style={{ color: card.accentHex }}>
+                  {card.vectorLabel}
+                </p>
+              </div>
 
               {isGenerating ? (
-                <div className="mt-4 space-y-2 animate-pulse" aria-hidden="true">
+                <div className="pt-2 space-y-2 animate-pulse" aria-hidden="true">
                   <div className="h-3.5 bg-[#E8DEC8] rounded w-full" />
                   <div className="h-3.5 bg-[#E8DEC8] rounded w-5/6" />
                   <div className="h-3.5 bg-[#E8DEC8] rounded w-2/3" />
                 </div>
               ) : (
-                <p className="mt-4 text-sm text-[#1E1B18] leading-relaxed">{card.body}</p>
+                <p className="pt-1 text-sm text-[#1E1B18] leading-relaxed">{card.body}</p>
               )}
+            </div>
+          );
+
+          if (isActive) {
+            return (
+              <GrimoireCard
+                key={card.id}
+                foilFrame
+                watermark
+                accentTheme={accentTheme}
+                className="p-6 h-full"
+              >
+                {cardContent}
+              </GrimoireCard>
+            );
+          }
+
+          return (
+            <div
+              key={card.id}
+              className="relative overflow-hidden rounded-xl border border-[#DFD3B8] bg-[#FFFDF9]/85 pl-6 pr-5 py-6 shadow-[0_6px_18px_-4px_rgba(30,27,24,0.06)] transition-all duration-150"
+            >
+              <div
+                className="absolute inset-y-0 left-0 w-[4px]"
+                style={{ backgroundColor: card.accentHex, opacity: 0.65 }}
+                aria-hidden="true"
+              />
+              {cardContent}
             </div>
           );
         })}

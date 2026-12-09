@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Download, FileCode2, X } from 'lucide-react';
+import { getCenterAccentTheme } from '../engine/enneagram';
 import { ExportFormat, NpcProfile } from '../types/npc';
 import { downloadNpcExport, EXPORT_FORMATS } from '../utils/npcExporters';
 import { SyntaxHighlightedCode } from './SyntaxHighlightedCode';
@@ -40,6 +41,7 @@ export const ExportDrawerModal: React.FC<ExportDrawerModalProps> = ({
   const exporter = EXPORT_FORMATS[activeTab];
   const payload = useMemo(() => exporter.generate(profile), [exporter, profile]);
   const lineCount = useMemo(() => payload.split('\n').length, [payload]);
+  const accentTheme = getCenterAccentTheme(profile.enneagram.coreType);
 
   if (!isOpen) return null;
 
@@ -62,15 +64,32 @@ export const ExportDrawerModal: React.FC<ExportDrawerModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl h-full bg-[#FFFDF9] border-l border-[#D4AF37] flex flex-col shadow-[0_8px_36px_-4px_rgba(68,49,20,0.22)]"
+        className="relative w-full max-w-4xl h-full bg-[#FFFDF9] flex flex-col"
+        style={{ boxShadow: accentTheme.cardShadow }}
         onClick={(e) => e.stopPropagation()}
       >
+        <div
+          className="absolute inset-y-0 left-0 w-[3px] z-20"
+          style={{ background: accentTheme.borderGradient }}
+          aria-hidden="true"
+        />
         {/* Drawer Header */}
         <div className="px-6 py-5 border-b border-[#E8DEC8] flex items-start justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#8A681B]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#8A681B]">
               <FileCode2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Multi-System Engine Exporter</span>
+              <span
+                className="px-2 py-0.5 rounded-full border text-[10px] font-semibold"
+                style={{
+                  backgroundColor: accentTheme.badgeBg,
+                  color: accentTheme.badgeText,
+                  borderColor: accentTheme.badgeBorder,
+                  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                }}
+              >
+                {accentTheme.centerName}
+              </span>
             </div>
             <h2
               id="export-drawer-title"

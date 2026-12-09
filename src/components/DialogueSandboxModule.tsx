@@ -276,7 +276,7 @@ export const DialogueSandboxModule: React.FC<DialogueSandboxModuleProps> = ({
       )}
 
       {/* Player Input Console */}
-      <GrimoireCard className="p-6" ornaments={false}>
+      <GrimoireCard className="p-6" ornaments={false} watermark accentTheme={accentTheme}>
         <form onSubmit={handleGenerateBehaviorAndDialogue} className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex-1 space-y-2">
@@ -550,7 +550,7 @@ export const DialogueSandboxModule: React.FC<DialogueSandboxModuleProps> = ({
       </div>
 
       {/* 5 Categorized Barks Below */}
-      <GrimoireCard className="p-6 space-y-5">
+      <GrimoireCard className="p-6 space-y-5" watermark accentTheme={accentTheme}>
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E8DEC8]">
           <div>
             <h3 className="font-display text-lg font-semibold text-[#1E1B18]">
@@ -592,12 +592,25 @@ export const DialogueSandboxModule: React.FC<DialogueSandboxModuleProps> = ({
             {profile.barks.map((bark, idx) => (
               <div
                 key={`${bark.category}-${idx}`}
-                className="p-4 rounded-xl bg-[#FAF6EC] border border-[#E2D4B5] space-y-2 flex flex-col justify-between"
+                className="relative overflow-hidden pl-5 pr-4 py-4 rounded-xl bg-[#FAF6EC] border border-[#E2D4B5] space-y-2.5 flex flex-col justify-between"
+                style={{
+                  boxShadow: '0 6px 18px -4px rgba(30, 27, 24, 0.07)',
+                }}
               >
-                <div className="space-y-1.5">
+                <div
+                  className="absolute inset-y-0 left-0 w-[4px]"
+                  style={{ background: accentTheme.borderGradient }}
+                  aria-hidden="true"
+                />
+                <div className="space-y-2">
                   <span
-                    className="inline-block text-xs font-mono font-semibold"
-                    style={{ color: inkTheme.primaryHex }}
+                    className="inline-block px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-semibold"
+                    style={{
+                      backgroundColor: accentTheme.badgeBg,
+                      color: accentTheme.badgeText,
+                      borderColor: accentTheme.badgeBorder,
+                      boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                    }}
                   >
                     {bark.category}
                   </span>
@@ -615,7 +628,7 @@ export const DialogueSandboxModule: React.FC<DialogueSandboxModuleProps> = ({
       </GrimoireCard>
 
       {/* Multi-System Exporter Preview */}
-      <GrimoireCard className="p-6 space-y-5" ornaments={false}>
+      <GrimoireCard className="p-6 space-y-5" ornaments={false} watermark accentTheme={accentTheme}>
         <div
           ref={exportSectionRef}
           id="exporter"

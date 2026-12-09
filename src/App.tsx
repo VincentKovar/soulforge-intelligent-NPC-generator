@@ -314,11 +314,17 @@ export default function App() {
               type="button"
               onClick={() => handleOpenExportDrawer()}
               className="px-4 py-2 text-xs font-semibold bg-[#1E1B18] hover:bg-[#332D26] text-[#FFFDF9] border border-[#D4AF37] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12)' }}
             >
               Export Profile
             </button>
           </div>
         </div>
+        <div
+          className="h-[2px] w-full"
+          style={{ background: accentTheme.borderGradient }}
+          aria-hidden="true"
+        />
       </header>
 
       {/* Workspace Telemetry & Mode Toolbar (below header, clean unboxed metadata) */}
@@ -415,6 +421,7 @@ export default function App() {
         {(viewMode === 'workbench' || activeStage === 'seed') && (
           <SeedIdentityModule
             seed={seed}
+            coreType={enneagram.coreType}
             activePresetId={activePresetId}
             onChangeSeed={handleSeedChange}
             onLoadPreset={handleLoadPreset}
